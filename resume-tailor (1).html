@@ -1,0 +1,2598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career OS — Resume Tailoring Suite</title>
+
+<!-- PWA Meta -->
+<meta name="application-name" content="Career OS">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Career OS">
+<meta name="theme-color" content="#0f0e0d">
+<meta name="description" content="Daily job hunting suite — tailor your resume, write pitches, track applications.">
+
+<!-- Inline SVG favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230f0e0d'/><circle cx='10' cy='16' r='3' fill='%23c84b2f'/><text x='16' y='21' font-family='monospace' font-size='13' font-weight='bold' fill='%23f5f0e8'>OS</text></svg>">
+
+<!-- Apple touch icon (inline SVG as data URI) -->
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='32' fill='%230f0e0d'/><circle cx='58' cy='96' r='18' fill='%23c84b2f'/><text x='82' y='112' font-family='monospace' font-size='56' font-weight='bold' fill='%23f5f0e8'>OS</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0d;
+    --paper: #f5f0e8;
+    --cream: #ede8db;
+    --accent: #c84b2f;
+    --gold: #b8973a;
+    --muted: #7a7469;
+    --border: #d4cfc3;
+    --success: #2d6a4f;
+    --card: #faf7f2;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Mono', monospace;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 14px;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    border-bottom: 2px solid var(--ink);
+    padding: 0 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    background: var(--paper);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .logo span.dot {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  nav {
+    display: flex;
+    gap: 0;
+    border: 1.5px solid var(--ink);
+  }
+
+  nav button {
+    background: none;
+    border: none;
+    border-right: 1.5px solid var(--ink);
+    padding: 0.5rem 1.2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    cursor: pointer;
+    color: var(--ink);
+    transition: background 0.15s;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  nav button:last-child { border-right: none; }
+  nav button:hover, nav button.active { background: var(--ink); color: var(--paper); }
+
+  /* ─── MAIN LAYOUT ─── */
+  main { padding: 2rem 2.5rem; max-width: 1400px; margin: 0 auto; }
+
+  .section { display: none; }
+  .section.visible { display: block; }
+
+  /* ─── TAILOR PAGE ─── */
+  .tailor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .pane {
+    border: 1.5px solid var(--border);
+    background: var(--card);
+  }
+
+  .pane-header {
+    border-bottom: 1.5px solid var(--border);
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--cream);
+  }
+
+  .pane-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+
+  .pane-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 300px;
+    border: none;
+    background: var(--card);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    line-height: 1.7;
+    padding: 1rem;
+    color: var(--ink);
+    resize: vertical;
+    outline: none;
+  }
+
+  textarea::placeholder { color: var(--muted); opacity: 0.7; }
+
+  .btn-row {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .btn {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.75rem 1.75rem;
+    border: 2px solid var(--ink);
+    cursor: pointer;
+    transition: all 0.15s;
+    background: none;
+    color: var(--ink);
+  }
+
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: white; }
+  .btn.primary:hover { background: #a63c24; border-color: #a63c24; }
+  .btn.secondary { border-color: var(--border); color: var(--muted); }
+  .btn.secondary:hover { background: var(--muted); border-color: var(--muted); color: var(--paper); }
+
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn:disabled:hover { background: none; color: var(--ink); }
+  .btn.primary:disabled:hover { background: var(--accent); color: white; }
+
+  /* ─── OUTPUT SECTION ─── */
+  .output-tabs {
+    display: flex;
+    border-bottom: 1.5px solid var(--border);
+    margin-bottom: 0;
+    gap: 0;
+  }
+
+  .tab-btn {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.65rem 1.25rem;
+    background: none;
+    border: none;
+    border-right: 1.5px solid var(--border);
+    cursor: pointer;
+    color: var(--muted);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1.5px;
+    transition: color 0.15s;
+  }
+
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: var(--card); }
+
+  .output-wrapper {
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    min-height: 400px;
+  }
+
+  .tab-content { display: none; padding: 1.5rem 1.75rem; }
+  .tab-content.visible { display: block; }
+
+  .output-text {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.9rem;
+    line-height: 1.85;
+    color: var(--ink);
+    white-space: pre-wrap;
+  }
+
+  .output-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+    color: var(--muted);
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .output-placeholder .big-icon {
+    font-size: 3rem;
+    opacity: 0.3;
+  }
+
+  .output-placeholder p {
+    font-size: 0.8rem;
+    max-width: 280px;
+    line-height: 1.6;
+  }
+
+  .copy-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    padding: 0.3rem 0.75rem;
+    background: none;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 0.15s;
+    float: right;
+    margin-left: 1rem;
+  }
+
+  .copy-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* ─── LOADING STATE ─── */
+  .loading-bar {
+    height: 2px;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.3s;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+  }
+
+  .spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    vertical-align: middle;
+    margin-right: 0.5rem;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ─── JOB TRACKER ─── */
+  .tracker-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .tracker-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .stat-box {
+    border: 1.5px solid var(--border);
+    padding: 1rem 1.5rem;
+    flex: 1;
+    background: var(--card);
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  .stat-box.applied .stat-num { color: var(--ink); }
+  .stat-box.interview .stat-num { color: var(--gold); }
+  .stat-box.offer .stat-num { color: var(--success); }
+  .stat-box.rejected .stat-num { color: var(--accent); }
+
+  /* Add job form */
+  .add-job-form {
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.3s ease;
+  }
+
+  .add-job-form.open { max-height: 600px; }
+
+  .form-inner {
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .field label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .field input, .field select, .field textarea {
+    border: 1.5px solid var(--border);
+    background: var(--paper);
+    padding: 0.55rem 0.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s;
+    min-height: auto;
+    resize: vertical;
+  }
+
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--ink);
+  }
+
+  .field.full { grid-column: 1 / -1; }
+  .field.half { grid-column: span 2; }
+
+  .form-actions {
+    padding: 0 1.5rem 1.5rem;
+    display: flex;
+    gap: 1rem;
+  }
+
+  /* Job table */
+  .job-table {
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .job-table th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    background: var(--cream);
+    border-bottom: 1.5px solid var(--border);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .job-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.82rem;
+    vertical-align: middle;
+  }
+
+  .job-table tr:last-child td { border-bottom: none; }
+  .job-table tr:hover td { background: var(--cream); }
+
+  .status-badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    border: 1px solid;
+  }
+
+  .badge-applied { color: var(--ink); border-color: var(--ink); background: transparent; }
+  .badge-screening { color: var(--gold); border-color: var(--gold); background: transparent; }
+  .badge-interview { color: #1a6b9a; border-color: #1a6b9a; background: transparent; }
+  .badge-offer { color: var(--success); border-color: var(--success); background: transparent; }
+  .badge-rejected { color: var(--accent); border-color: var(--accent); background: transparent; }
+  .badge-ghosted { color: var(--muted); border-color: var(--muted); background: transparent; }
+
+  .action-btns { display: flex; gap: 0.4rem; }
+
+  .icon-btn {
+    background: none;
+    border: 1px solid var(--border);
+    padding: 0.25rem 0.5rem;
+    cursor: pointer;
+    font-size: 0.75rem;
+    color: var(--muted);
+    transition: all 0.15s;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .icon-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .icon-btn.del:hover { background: var(--accent); border-color: var(--accent); }
+
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--muted);
+  }
+
+  .empty-state .big { font-size: 2.5rem; margin-bottom: 1rem; opacity: 0.3; }
+  .empty-state p { font-size: 0.82rem; line-height: 1.6; }
+
+  /* ─── PAGE HEADERS ─── */
+  .page-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--ink);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .page-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .page-subtitle {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+
+  /* ─── NOTICE TAGS ─── */
+  .notice {
+    padding: 0.6rem 1rem;
+    font-size: 0.75rem;
+    border-left: 3px solid var(--gold);
+    background: #fdf8ec;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  /* ─── STATUS SELECT ─── */
+  select.status-select {
+    border: 1px solid var(--border);
+    background: var(--paper);
+    padding: 0.2rem 0.4rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    cursor: pointer;
+    color: var(--ink);
+    outline: none;
+  }
+
+  /* ─── MATCH SCORE ─── */
+  .match-score {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1.5px solid var(--border);
+    background: var(--cream);
+    margin-bottom: 1rem;
+  }
+
+  .score-circle {
+    width: 56px;
+    height: 56px;
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .score-details { flex: 1; }
+  .score-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem; margin-bottom: 0.25rem; }
+  .score-bar-track { height: 4px; background: var(--border); width: 100%; }
+  .score-bar-fill { height: 4px; background: var(--accent); transition: width 1s ease; }
+
+  /* RESPONSIVE NOTE */
+  .keywords-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+  }
+
+  .kw {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--border);
+    background: var(--paper);
+    color: var(--muted);
+  }
+
+  .kw.matched { border-color: var(--success); color: var(--success); background: #f0f8f4; }
+  .kw.missing { border-color: var(--accent); color: var(--accent); background: #fdf4f2; }
+
+  /* ─── ANIM ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in { animation: fadeUp 0.35s ease both; }
+
+  .tag-api-info {
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-left: auto;
+    padding-left: 1rem;
+  }
+
+  .note-box {
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    padding: 0.75rem 1rem;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    margin-top: 1rem;
+    color: var(--muted);
+  }
+
+  /* Edit modal */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,14,13,0.7);
+    z-index: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    width: 90%;
+    max-width: 640px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 1.75rem;
+    animation: fadeUp 0.2s ease;
+  }
+
+  .modal-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1.5px solid var(--border);
+  }
+
+  /* ─── PITCH SECTION ─── */
+  .pitch-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .context-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+    padding: 1rem;
+    background: var(--card);
+  }
+
+  .context-grid .field.full { grid-column: 1 / -1; }
+
+  .variant-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .variant-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 0.35rem 0.8rem;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 0.15s;
+  }
+
+  .variant-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .variant-btn.active { border-color: var(--accent); color: var(--accent); background: #fdf4f2; }
+
+  .pitch-card {
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+
+  .pitch-card-header {
+    padding: 0.75rem 1rem;
+    background: var(--cream);
+    border-bottom: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pitch-card-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  .pitch-card-body { padding: 1.5rem 1.75rem; }
+
+  .pitch-breakdown {
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    margin-bottom: 1rem;
+  }
+
+  .breakdown-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    padding: 0.65rem 1rem;
+    background: var(--cream);
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .breakdown-body {
+    padding: 1rem 1.25rem;
+    font-size: 0.8rem;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  .breakdown-point {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 0.6rem;
+    align-items: flex-start;
+  }
+
+  .breakdown-point:last-child { margin-bottom: 0; }
+
+  .bp-num {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+  }
+
+  .regen-row {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 0.5rem;
+  }
+
+  /* ─── API KEY BANNER ─── */
+  #apiKeyBanner {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,14,13,0.92);
+    z-index: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+
+  #apiKeyBanner.hidden { display: none; }
+
+  .api-box {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    max-width: 520px;
+    width: 100%;
+    animation: fadeUp 0.25s ease;
+  }
+
+  .api-box-header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1.25rem 1.5rem;
+  }
+
+  .api-box-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .api-box-sub {
+    font-size: 0.72rem;
+    color: #c8c3bb;
+    line-height: 1.6;
+  }
+
+  .api-box-body { padding: 1.5rem; }
+
+  .api-input-row {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .api-input-row input {
+    flex: 1;
+    border: 1.5px solid var(--border);
+    background: var(--paper);
+    padding: 0.65rem 0.9rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--ink);
+    outline: none;
+    min-height: auto;
+    resize: none;
+  }
+
+  .api-input-row input:focus { border-color: var(--ink); }
+
+  .api-note {
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.65;
+    border-left: 3px solid var(--border);
+    padding-left: 0.75rem;
+  }
+
+  .api-note a { color: var(--accent); text-decoration: none; }
+  .api-note a:hover { text-decoration: underline; }
+
+  .api-key-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    cursor: pointer;
+    padding: 0.4rem 0.75rem;
+    border-left: 1.5px solid var(--ink);
+    transition: background 0.15s;
+    color: var(--muted);
+  }
+
+  .api-key-indicator:hover { background: var(--ink); color: var(--paper); }
+
+  .api-key-indicator .key-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .api-key-indicator.set .key-dot { background: var(--success); }
+  .api-key-indicator.set { color: var(--success); }
+  .api-key-indicator.set:hover { background: var(--ink); color: var(--paper); }
+
+  /* ─── INSTALL BANNER ─── */
+  #installBanner {
+    display: none;
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 999;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1rem 1.25rem;
+    max-width: 320px;
+    box-shadow: 0 8px 32px rgba(15,14,13,0.35);
+    border-left: 4px solid var(--accent);
+    animation: slideUp 0.3s ease;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  #installBanner.visible { display: block; }
+
+  .install-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .install-title .dot { background: var(--accent); }
+
+  .install-body {
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: #c8c3bb;
+    margin-bottom: 0.85rem;
+  }
+
+  .install-actions {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  .install-btn {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 0.45rem 0.9rem;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.15s;
+  }
+
+  .install-btn.go { background: var(--accent); color: white; }
+  .install-btn.go:hover { opacity: 0.85; }
+  .install-btn.dismiss { background: transparent; color: #7a7469; border: 1px solid #3a3935; }
+  .install-btn.dismiss:hover { color: var(--paper); border-color: #7a7469; }
+
+  /* ─── SHORTCUT GUIDE ─── */
+  #shortcutGuide {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,14,13,0.85);
+    z-index: 600;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+
+  #shortcutGuide.open { display: flex; }
+
+  .guide-box {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    max-width: 560px;
+    width: 100%;
+    animation: fadeUp 0.25s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .guide-header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .guide-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+  }
+
+  .guide-close {
+    background: none;
+    border: 1px solid #3a3935;
+    color: #c8c3bb;
+    padding: 0.25rem 0.6rem;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    transition: all 0.15s;
+  }
+
+  .guide-close:hover { background: var(--accent); border-color: var(--accent); color: white; }
+
+  .guide-body { padding: 1.5rem; }
+
+  .guide-step {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    align-items: flex-start;
+  }
+
+  .guide-step:last-child { margin-bottom: 0; }
+
+  .step-num {
+    width: 28px;
+    height: 28px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .step-content { flex: 1; }
+
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .step-desc {
+    font-size: 0.78rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .step-desc code {
+    font-family: 'DM Mono', monospace;
+    background: var(--cream);
+    padding: 0.1rem 0.35rem;
+    font-size: 0.75rem;
+    border: 1px solid var(--border);
+    color: var(--ink);
+  }
+
+  .os-tabs {
+    display: flex;
+    border-bottom: 1.5px solid var(--border);
+    margin-bottom: 1.25rem;
+  }
+
+  .os-tab {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.5rem 1rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1.5px;
+    transition: color 0.15s;
+  }
+
+  .os-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .os-content { display: none; }
+  .os-content.active { display: block; }
+
+  .shortcut-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .shortcut-chip {
+    border: 1.5px solid var(--border);
+    padding: 0.65rem 0.85rem;
+    background: var(--card);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .shortcut-chip strong {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    display: block;
+    margin-bottom: 0.2rem;
+    color: var(--ink);
+  }
+
+  .shortcut-chip span { color: var(--muted); }
+
+  .divider-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    border-bottom: 1.5px solid var(--border);
+    padding-bottom: 0.5rem;
+    margin: 1.25rem 0 1rem;
+  }
+
+  @media (max-width: 768px) {
+    .tailor-grid { grid-template-columns: 1fr; }
+    .pitch-layout { grid-template-columns: 1fr; }
+    .context-grid { grid-template-columns: 1fr; }
+    .stats-row { flex-wrap: wrap; }
+    .form-inner { grid-template-columns: 1fr; }
+    nav button { padding: 0.5rem 0.7rem; font-size: 0.65rem; }
+    main { padding: 1rem; }
+    #installBanner { left: 1rem; right: 1rem; bottom: 1rem; max-width: 100%; }
+    .shortcut-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── API KEY GATE ─── -->
+<div id="apiKeyBanner">
+  <div class="api-box">
+    <div class="api-box-header">
+      <div class="api-box-title">◎ Connect your Anthropic API Key</div>
+      <div class="api-box-sub">Career OS calls the Claude API directly from your browser. Your key is stored only in your browser's localStorage — never sent anywhere except Anthropic.</div>
+    </div>
+    <div class="api-box-body">
+      <div class="api-input-row">
+        <input type="password" id="apiKeyInput" placeholder="sk-ant-api03-..." autocomplete="off" onkeydown="if(event.key==='Enter') saveApiKey()">
+        <button class="btn primary" onclick="saveApiKey()">Save & Continue</button>
+      </div>
+      <div class="api-note">
+        Don't have a key? Get one free at <a href="https://console.anthropic.com/keys" target="_blank">console.anthropic.com/keys</a> — takes 2 minutes.<br><br>
+        The key stays in your browser. Close the tab, it persists. Clear your browser data, it's gone — just re-enter it.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── INSTALL BANNER (auto-shows on desktop Chrome/Edge) ─── -->
+<div id="installBanner">
+  <div class="install-title"><span class="dot" style="width:7px;height:7px;background:#c84b2f;border-radius:50%;display:inline-block;"></span> Add Career OS to your desktop</div>
+  <div class="install-body">Install this as an app and open it with one click every morning — no browser needed. Your tracker data stays saved locally.</div>
+  <div class="install-actions">
+    <button class="install-btn go" id="installNowBtn">Install App</button>
+    <button class="install-btn dismiss" onclick="dismissBanner()">Not now</button>
+  </div>
+</div>
+
+<!-- ─── SHORTCUT GUIDE MODAL ─── -->
+<div id="shortcutGuide">
+  <div class="guide-box">
+    <div class="guide-header">
+      <div class="guide-title">◎ Get Career OS as a Shortcut</div>
+      <button class="guide-close" onclick="closeGuide()">✕ Close</button>
+    </div>
+    <div class="guide-body">
+
+      <div class="os-tabs">
+        <button class="os-tab active" onclick="switchOS('chrome')">Chrome / Edge</button>
+        <button class="os-tab" onclick="switchOS('safari-mac')">Safari (Mac)</button>
+        <button class="os-tab" onclick="switchOS('mobile')">Mobile</button>
+      </div>
+
+      <!-- Chrome/Edge -->
+      <div class="os-content active" id="os-chrome">
+        <div id="pwaInstallStep" style="margin-bottom:1.25rem;">
+          <div class="guide-step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">One-click install (Chrome & Edge)</div>
+              <div class="step-desc">If the button below is active, your browser supports direct PWA install. Click it and Career OS appears in your taskbar/dock like a real app.</div>
+            </div>
+          </div>
+          <button class="btn primary" id="guideInstallBtn" style="margin-left:2.5rem;margin-bottom:0.5rem;" onclick="triggerInstall()">⬇ Install Career OS</button>
+          <div style="margin-left:2.5rem;font-size:0.72rem;color:var(--muted);" id="installStatus">Checking browser support...</div>
+        </div>
+
+        <div class="divider-label">Or: save the file shortcut</div>
+
+        <div class="guide-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Bookmark it in your browser bar</div>
+            <div class="step-desc">Open the file in Chrome/Edge → press <code>Ctrl+D</code> (Windows) or <code>Cmd+D</code> (Mac) → save to Bookmarks Bar. Done — one click away every day.</div>
+          </div>
+        </div>
+
+        <div class="guide-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Pin to taskbar (Windows)</div>
+            <div class="step-desc">After installing the PWA, right-click the app icon in your taskbar → <code>Pin to taskbar</code>. Now it's always one click away, even with all windows closed.</div>
+          </div>
+        </div>
+
+        <div class="divider-label">Keyboard shortcuts inside the app</div>
+        <div class="shortcut-grid">
+          <div class="shortcut-chip"><strong>Navigate tabs</strong><span>Click nav buttons or use Tab key to move through sections</span></div>
+          <div class="shortcut-chip"><strong>Generate docs</strong><span>Alt+G — fires Generate All Documents from anywhere</span></div>
+          <div class="shortcut-chip"><strong>Copy output</strong><span>Click the Copy button in any output panel</span></div>
+          <div class="shortcut-chip"><strong>Add job</strong><span>Alt+A — opens the Add Application form in Tracker</span></div>
+        </div>
+      </div>
+
+      <!-- Safari Mac -->
+      <div class="os-content" id="os-safari-mac">
+        <div class="guide-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Open in Safari (macOS Sonoma)</div>
+            <div class="step-desc">Open the <code>resume-tailor.html</code> file in Safari. In the menu bar, go to <code>File → Add to Dock…</code></div>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Name it & add</div>
+            <div class="step-desc">Name it <strong>Career OS</strong>, confirm. It now lives in your Dock just like any native app. Click → opens fullscreen, no browser chrome.</div>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Older macOS / Safari?</div>
+            <div class="step-desc">Bookmark it in Safari with <code>Cmd+D</code> → save to Favourites Bar. Or drag the tab onto your Desktop to create a .webloc shortcut file.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile -->
+      <div class="os-content" id="os-mobile">
+        <div class="guide-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Android — Chrome</div>
+            <div class="step-desc">Open the file in Chrome → tap the 3-dot menu → <code>Add to Home screen</code>. Career OS gets its own icon on your home screen.</div>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">iPhone / iPad — Safari</div>
+            <div class="step-desc">Open in Safari → tap the Share icon (box with arrow) → scroll down to <code>Add to Home Screen</code> → tap Add. Works on iOS 16.4+.</div>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Note on the file</div>
+            <div class="step-desc">For mobile install, the file needs to be hosted (e.g. drag it into a GitHub Gist or Netlify Drop — free, takes 30 seconds). Local files can't be "installed" on mobile.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="loading-bar" id="loadingBar"></div>
+
+<header>
+  <div class="logo">
+    <span class="dot"></span>
+    Career OS
+  </div>
+  <nav>
+    <button class="active" onclick="showSection('tailor', this)">Tailor</button>
+    <button onclick="showSection('pitch', this)">Pitch</button>
+    <button onclick="showSection('tracker', this)">Tracker</button>
+    <button onclick="openGuide()" style="border-right:none; color: var(--accent);">⬇ Install</button>
+  </nav>
+  <div class="api-key-indicator" id="apiKeyIndicator" onclick="resetApiKey()" title="Click to change API key">
+    <span class="key-dot"></span>
+    <span id="apiKeyLabel">No Key</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- ─── TAILOR SECTION ─── -->
+  <div class="section visible" id="tailor">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Resume Tailoring Suite</div>
+        <div class="page-subtitle">Paste your resume + job description → get a tailored resume, SOP & cover letter</div>
+      </div>
+    </div>
+
+    <div class="notice">
+      ⚡ Uses the Anthropic API directly from your browser. Your API key is stored locally — never leaves your device except in calls to Anthropic. Texts are not stored anywhere.
+    </div>
+
+    <div class="tailor-grid">
+      <div class="pane">
+        <div class="pane-header">
+          <div>
+            <div class="pane-label">Input 01</div>
+            <div class="pane-title">Your Resume</div>
+          </div>
+          <button class="copy-btn" onclick="clearField('resumeInput')">Clear</button>
+        </div>
+        <textarea id="resumeInput" placeholder="Paste your current resume here...
+
+Include everything: work experience, education, skills, projects, certifications.
+
+The more detail you provide, the better the tailored output will be."></textarea>
+      </div>
+
+      <div class="pane">
+        <div class="pane-header">
+          <div>
+            <div class="pane-label">Input 02</div>
+            <div class="pane-title">Job Description</div>
+          </div>
+          <button class="copy-btn" onclick="clearField('jdInput')">Clear</button>
+        </div>
+        <textarea id="jdInput" placeholder="Paste the full job description here...
+
+Include the job title, company name, responsibilities, requirements, and any preferred qualifications.
+
+The full JD gives the AI more signals to match against."></textarea>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn primary" id="generateBtn" onclick="generateAll()">
+        Generate All Documents
+      </button>
+      <button class="btn secondary" onclick="loadExample()">Load Example</button>
+      <span class="tag-api-info">Powered by Claude claude-sonnet-4-6</span>
+    </div>
+
+    <!-- Match Score (shown after generation) -->
+    <div id="matchScoreSection" style="display:none;" class="fade-in">
+      <div class="match-score">
+        <div class="score-circle" id="scoreCircle">—</div>
+        <div class="score-details">
+          <div class="score-title">Keyword Match Score</div>
+          <div class="score-bar-track"><div class="score-bar-fill" id="scoreBar" style="width:0%"></div></div>
+          <div class="keywords-row" id="keywordsRow"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Output Tabs -->
+    <div id="outputSection" style="display:none;" class="fade-in">
+      <div class="output-tabs">
+        <button class="tab-btn active" onclick="showTab('resume')">Tailored Resume</button>
+        <button class="tab-btn" onclick="showTab('sop')">SOP</button>
+        <button class="tab-btn" onclick="showTab('cover')">Cover Letter</button>
+        <button class="tab-btn" onclick="showTab('pitch')">Why Hire Me</button>
+      </div>
+      <div class="output-wrapper">
+        <div class="tab-content visible" id="tab-resume">
+          <button class="copy-btn" onclick="copyContent('resumeOutput')">Copy</button>
+          <div class="output-text" id="resumeOutput"></div>
+        </div>
+        <div class="tab-content" id="tab-sop">
+          <button class="copy-btn" onclick="copyContent('sopOutput')">Copy</button>
+          <div class="output-text" id="sopOutput"></div>
+        </div>
+        <div class="tab-content" id="tab-cover">
+          <button class="copy-btn" onclick="copyContent('coverOutput')">Copy</button>
+          <div class="output-text" id="coverOutput"></div>
+        </div>
+        <div class="tab-content" id="tab-pitch">
+          <button class="copy-btn" onclick="copyContent('pitchOutput')">Copy</button>
+          <div class="output-text" id="pitchOutput"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Placeholder -->
+    <div id="outputPlaceholder" class="output-wrapper">
+      <div class="output-placeholder">
+        <div class="big-icon">◎</div>
+        <p>Paste your resume and job description above, then hit <strong>Generate All Documents</strong> to get tailored outputs.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ─── PITCH SECTION ─── -->
+  <div class="section" id="pitch">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Why Should We Hire You?</div>
+        <div class="page-subtitle">Generate a sharp, honest, human-voiced pitch — for interviews, LinkedIn messages, cold emails, or elevator moments</div>
+      </div>
+    </div>
+
+    <div class="notice">
+      💡 This isn't a generic "I am a results-driven professional" paragraph. It's a real argument for why <em>you</em>, specifically, are the right fit for <em>this</em> role.
+    </div>
+
+    <div class="pitch-layout">
+      <!-- Left: Inputs -->
+      <div class="pitch-inputs">
+        <div class="pane" style="margin-bottom:1rem;">
+          <div class="pane-header">
+            <div>
+              <div class="pane-label">Step 01</div>
+              <div class="pane-title">Your Background</div>
+            </div>
+            <button class="copy-btn" onclick="clearField('pitchResumeInput')">Clear</button>
+          </div>
+          <textarea id="pitchResumeInput" style="min-height:200px;" placeholder="Paste your resume, or just describe yourself briefly:
+
+'5 years in fintech product management, shipped 3 products from 0→1, love talking to users, terrible at pretending meetings are necessary...'
+
+The more real you are here, the more human the output."></textarea>
+        </div>
+
+        <div class="pane" style="margin-bottom:1rem;">
+          <div class="pane-header">
+            <div>
+              <div class="pane-label">Step 02</div>
+              <div class="pane-title">The Role / Company</div>
+            </div>
+            <button class="copy-btn" onclick="clearField('pitchJDInput')">Clear</button>
+          </div>
+          <textarea id="pitchJDInput" style="min-height:180px;" placeholder="Paste the JD, or just tell it what you know:
+
+'PM role at Zepto, they want someone to own the growth funnel, care a lot about quick commerce, scaling fast...'
+
+Doesn't need to be perfect."></textarea>
+        </div>
+
+        <!-- Context fields -->
+        <div class="pane" style="margin-bottom:1rem;">
+          <div class="pane-header">
+            <div>
+              <div class="pane-label">Step 03</div>
+              <div class="pane-title">Context & Tone</div>
+            </div>
+          </div>
+          <div class="context-grid">
+            <div class="field">
+              <label>Where will you use this?</label>
+              <select id="pitchContext">
+                <option value="interview">Job Interview (verbal)</option>
+                <option value="linkedin">LinkedIn message / InMail</option>
+                <option value="email">Cold email to hiring manager</option>
+                <option value="referral">Asking someone for a referral</option>
+                <option value="intro">Team introduction after joining</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Tone</label>
+              <select id="pitchTone">
+                <option value="confident">Confident but not arrogant</option>
+                <option value="warm">Warm and conversational</option>
+                <option value="sharp">Sharp and direct</option>
+                <option value="storytelling">Story-driven</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label>Anything specific to highlight or avoid? (optional)</label>
+              <input type="text" id="pitchExtra" placeholder="e.g. 'Mention my startup experience, avoid sounding too corporate'">
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn primary" id="pitchBtn" onclick="generatePitch()">
+            Generate My Pitch
+          </button>
+          <button class="btn secondary" onclick="loadPitchExample()">Load Example</button>
+        </div>
+      </div>
+
+      <!-- Right: Output -->
+      <div class="pitch-output-col">
+        <div id="pitchOutputSection" style="display:none;" class="fade-in">
+
+          <!-- Variants -->
+          <div class="variant-row" id="variantRow"></div>
+
+          <!-- Output card -->
+          <div class="pitch-card" id="pitchCard">
+            <div class="pitch-card-header">
+              <div class="pitch-card-label" id="pitchCardLabel">Your Pitch</div>
+              <button class="copy-btn" onclick="copyPitchActive()">Copy</button>
+            </div>
+            <div class="pitch-card-body">
+              <div class="output-text" id="activePitchText"></div>
+            </div>
+          </div>
+
+          <!-- What makes this strong -->
+          <div class="pitch-breakdown" id="pitchBreakdown">
+            <div class="breakdown-title">What makes this pitch work</div>
+            <div class="breakdown-body" id="breakdownBody"></div>
+          </div>
+
+          <!-- Regen options -->
+          <div class="regen-row">
+            <button class="btn secondary" onclick="generatePitch()" style="font-size:0.72rem;padding:0.55rem 1rem;">↺ Regenerate</button>
+            <span style="font-size:0.7rem;color:var(--muted);">Not feeling it? Hit regenerate for a fresh take.</span>
+          </div>
+        </div>
+
+        <div id="pitchPlaceholder" class="output-wrapper">
+          <div class="output-placeholder">
+            <div class="big-icon">◈</div>
+            <p>Fill in your background and the role details, pick your context and tone, then hit <strong>Generate My Pitch</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── TRACKER SECTION ─── -->
+  <div class="section" id="tracker">
+    <div class="tracker-header">
+      <div class="page-title">Job Tracker</div>
+      <button class="btn primary" onclick="toggleAddForm()">+ Add Application</button>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box applied">
+        <div class="stat-num" id="stat-total">0</div>
+        <div class="stat-label">Total Applied</div>
+      </div>
+      <div class="stat-box interview">
+        <div class="stat-num" id="stat-interview">0</div>
+        <div class="stat-label">In Interview</div>
+      </div>
+      <div class="stat-box offer">
+        <div class="stat-num" id="stat-offer">0</div>
+        <div class="stat-label">Offers</div>
+      </div>
+      <div class="stat-box rejected">
+        <div class="stat-num" id="stat-rejected">0</div>
+        <div class="stat-label">Rejected</div>
+      </div>
+    </div>
+
+    <!-- Add Job Form -->
+    <div class="add-job-form" id="addJobForm">
+      <div class="form-inner">
+        <div class="field">
+          <label>Company</label>
+          <input type="text" id="f-company" placeholder="e.g. Stripe">
+        </div>
+        <div class="field">
+          <label>Role / Title</label>
+          <input type="text" id="f-role" placeholder="e.g. Senior Product Manager">
+        </div>
+        <div class="field">
+          <label>Location</label>
+          <input type="text" id="f-location" placeholder="e.g. Remote / Bengaluru">
+        </div>
+        <div class="field">
+          <label>Date Applied</label>
+          <input type="date" id="f-date">
+        </div>
+        <div class="field">
+          <label>Status</label>
+          <select id="f-status">
+            <option value="applied">Applied</option>
+            <option value="screening">Screening</option>
+            <option value="interview">Interview</option>
+            <option value="offer">Offer</option>
+            <option value="rejected">Rejected</option>
+            <option value="ghosted">Ghosted</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Salary Range</label>
+          <input type="text" id="f-salary" placeholder="e.g. ₹30–40 LPA">
+        </div>
+        <div class="field half">
+          <label>Job URL</label>
+          <input type="url" id="f-url" placeholder="https://...">
+        </div>
+        <div class="field full">
+          <label>Notes</label>
+          <textarea id="f-notes" style="min-height:80px;" placeholder="Referral contact, interview rounds, anything worth tracking..."></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn primary" onclick="addJob()">Save Application</button>
+        <button class="btn" onclick="toggleAddForm()">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <table class="job-table" id="jobTable">
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Role</th>
+          <th>Location</th>
+          <th>Applied</th>
+          <th>Status</th>
+          <th>Salary</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="jobTableBody">
+        <tr id="emptyRow">
+          <td colspan="7">
+            <div class="empty-state">
+              <div class="big">◻</div>
+              <p>No applications yet. Click <strong>+ Add Application</strong> to start tracking.</p>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<!-- Edit Modal -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <div class="modal-title">Edit Application</div>
+    <div class="modal-grid">
+      <div class="field">
+        <label>Company</label>
+        <input type="text" id="e-company">
+      </div>
+      <div class="field">
+        <label>Role</label>
+        <input type="text" id="e-role">
+      </div>
+      <div class="field">
+        <label>Location</label>
+        <input type="text" id="e-location">
+      </div>
+      <div class="field">
+        <label>Date Applied</label>
+        <input type="date" id="e-date">
+      </div>
+      <div class="field">
+        <label>Status</label>
+        <select id="e-status">
+          <option value="applied">Applied</option>
+          <option value="screening">Screening</option>
+          <option value="interview">Interview</option>
+          <option value="offer">Offer</option>
+          <option value="rejected">Rejected</option>
+          <option value="ghosted">Ghosted</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Salary Range</label>
+        <input type="text" id="e-salary">
+      </div>
+      <div class="field" style="grid-column:1/-1">
+        <label>Job URL</label>
+        <input type="url" id="e-url">
+      </div>
+      <div class="field" style="grid-column:1/-1">
+        <label>Notes</label>
+        <textarea id="e-notes" style="min-height:80px;"></textarea>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn primary" onclick="saveEdit()">Save Changes</button>
+      <button class="btn" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════
+// NAV & TABS
+// ═══════════════════════════════
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.getElementById(id).classList.add('visible');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function showTab(name) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('visible'));
+  document.querySelector(`.tab-btn[onclick="showTab('${name}')"]`).classList.add('active');
+  document.getElementById('tab-' + name).classList.add('visible');
+}
+
+function clearField(id) {
+  document.getElementById(id).value = '';
+}
+
+function copyContent(id) {
+  const text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = event.target;
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  });
+}
+
+// ═══════════════════════════════
+// LOADING BAR
+// ═══════════════════════════════
+let loadInterval;
+function startLoading() {
+  const bar = document.getElementById('loadingBar');
+  let w = 0;
+  bar.style.width = '0%';
+  loadInterval = setInterval(() => {
+    w = Math.min(w + Math.random() * 3, 85);
+    bar.style.width = w + '%';
+  }, 200);
+}
+
+function stopLoading() {
+  clearInterval(loadInterval);
+  const bar = document.getElementById('loadingBar');
+  bar.style.width = '100%';
+  setTimeout(() => bar.style.width = '0%', 600);
+}
+
+// ═══════════════════════════════
+// API KEY MANAGEMENT
+// ═══════════════════════════════
+function getApiKey() {
+  return localStorage.getItem('career_os_api_key') || '';
+}
+
+function saveApiKey() {
+  const key = document.getElementById('apiKeyInput').value.trim();
+  if (!key || !key.startsWith('sk-ant-')) {
+    document.getElementById('apiKeyInput').style.borderColor = 'var(--accent)';
+    document.getElementById('apiKeyInput').placeholder = 'Key must start with sk-ant-...';
+    return;
+  }
+  localStorage.setItem('career_os_api_key', key);
+  document.getElementById('apiKeyBanner').classList.add('hidden');
+  updateKeyIndicator();
+}
+
+function resetApiKey() {
+  if (confirm('Change your API key?')) {
+    document.getElementById('apiKeyInput').value = getApiKey();
+    document.getElementById('apiKeyBanner').classList.remove('hidden');
+  }
+}
+
+function updateKeyIndicator() {
+  const key = getApiKey();
+  const indicator = document.getElementById('apiKeyIndicator');
+  const label = document.getElementById('apiKeyLabel');
+  if (key) {
+    indicator.classList.add('set');
+    label.textContent = 'Key: …' + key.slice(-4);
+  } else {
+    indicator.classList.remove('set');
+    label.textContent = 'No Key';
+  }
+}
+
+// On load — show banner if no key saved
+(function() {
+  if (getApiKey()) {
+    document.getElementById('apiKeyBanner').classList.add('hidden');
+  }
+  updateKeyIndicator();
+})();
+
+// ═══════════════════════════════
+// API CALL
+// ═══════════════════════════════
+async function callClaude(prompt) {
+  const key = getApiKey();
+  if (!key) {
+    document.getElementById('apiKeyBanner').classList.remove('hidden');
+    throw new Error('No API key set. Please enter your Anthropic API key.');
+  }
+
+  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': key,
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-allow-browser': 'true'
+    },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-6',
+      max_tokens: 1500,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+
+  if (!resp.ok) {
+    const err = await resp.json().catch(() => ({}));
+    if (resp.status === 401) throw new Error('Invalid API key. Click the key indicator in the top-right to update it.');
+    if (resp.status === 429) throw new Error('Rate limit hit. Wait 30 seconds and try again.');
+    throw new Error(err?.error?.message || `API error ${resp.status}`);
+  }
+
+  const data = await resp.json();
+  if (data.error) throw new Error(data.error.message);
+  return data.content.map(b => b.text || '').join('');
+}
+
+// ═══════════════════════════════
+// GENERATE ALL
+// ═══════════════════════════════
+async function generateAll() {
+  const resume = document.getElementById('resumeInput').value.trim();
+  const jd = document.getElementById('jdInput').value.trim();
+
+  if (!resume || !jd) {
+    alert('Please paste both your resume and the job description.');
+    return;
+  }
+
+  const btn = document.getElementById('generateBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Generating...';
+  startLoading();
+
+  document.getElementById('outputSection').style.display = 'none';
+  document.getElementById('outputPlaceholder').style.display = 'block';
+  document.getElementById('matchScoreSection').style.display = 'none';
+
+  try {
+    // Run all three in parallel
+    const [tailoredResume, sop, coverLetter, whyHireMe] = await Promise.all([
+      callClaude(buildResumePrompt(resume, jd)),
+      callClaude(buildSOPPrompt(resume, jd)),
+      callClaude(buildCoverPrompt(resume, jd)),
+      callClaude(buildPitchPrompt(resume, jd, 'interview', 'confident', '', 'A'))
+    ]);
+
+    document.getElementById('resumeOutput').textContent = tailoredResume;
+    document.getElementById('sopOutput').textContent = sop;
+    document.getElementById('coverOutput').textContent = coverLetter;
+    document.getElementById('pitchOutput').textContent = whyHireMe;
+
+    // Sync to pitch tab
+    document.getElementById('pitchResumeInput').value = resume;
+    document.getElementById('pitchJDInput').value = jd;
+
+    // Show match score
+    const scoreData = computeMatchScore(resume, jd);
+    showMatchScore(scoreData);
+
+    document.getElementById('outputPlaceholder').style.display = 'none';
+    document.getElementById('outputSection').style.display = 'block';
+    document.getElementById('outputSection').classList.add('fade-in');
+
+    showTab('resume');
+  } catch (err) {
+    document.getElementById('outputPlaceholder').innerHTML = `
+      <div class="output-placeholder">
+        <div class="big-icon">✗</div>
+        <p><strong>Generation failed.</strong><br>${err.message}<br><br>Check network settings — the Anthropic API needs to be accessible.</p>
+      </div>`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Generate All Documents';
+    stopLoading();
+  }
+}
+
+// ═══════════════════════════════
+// PROMPTS
+// ═══════════════════════════════
+function buildResumePrompt(resume, jd) {
+  return `You are a professional resume writer. Rewrite and tailor the following resume to match the job description closely.
+
+INSTRUCTIONS:
+- Reorder and reframe bullet points to highlight experience most relevant to the JD
+- Mirror the language and keywords from the JD naturally (don't keyword-stuff awkwardly)
+- Strengthen weak bullet points using the STAR or CAR format where appropriate
+- Keep the same sections and structure but optimize the content
+- Do NOT invent experience that isn't in the original resume
+- Do NOT add buzzwords or fluff — every line must earn its place
+- Output clean, plain text formatted as a proper resume
+
+ORIGINAL RESUME:
+${resume}
+
+JOB DESCRIPTION:
+${jd}
+
+Output only the tailored resume. No preamble, no explanation.`;
+}
+
+function buildSOPPrompt(resume, jd) {
+  return `You are a professional writer helping a job applicant craft a Statement of Purpose (SOP).
+
+Write a compelling SOP that:
+- Opens with a specific, vivid anecdote or moment that sparked the applicant's interest in this field/role
+- Weaves in relevant experience from the resume naturally — no list-dumping
+- Addresses WHY this specific company and role (use details from the JD)
+- Shows growth trajectory and future goals
+- Is 400–500 words, 3–4 paragraphs
+- Sounds like a real, thoughtful human wrote it — no AI filler phrases like "I am thrilled to apply" or "passionate about" or "results-driven"
+- Uses specific, concrete language with numbers where possible
+
+RESUME:
+${resume}
+
+JOB DESCRIPTION:
+${jd}
+
+Output only the SOP. No heading, no label, no explanation.`;
+}
+
+function buildCoverPrompt(resume, jd) {
+  return `You are a professional writer. Write a cover letter for this job application.
+
+REQUIREMENTS:
+- Professional but genuinely human — not stiff corporate speak
+- 3 paragraphs: Hook → Why I'm right for this role → Why this company specifically
+- The opening line must NOT start with "I am writing to" or "I am excited" — start with something specific and engaging
+- Reference concrete achievements from the resume with numbers
+- Show awareness of what the company actually does (pull from JD)
+- End with a confident, non-begging close
+- 300–350 words max
+- Include a proper heading with [Your Name], [Date], [Hiring Manager / Hiring Team]
+
+RESUME:
+${resume}
+
+JOB DESCRIPTION:
+${jd}
+
+Output only the cover letter. No preamble, no explanation.`;
+}
+
+// ═══════════════════════════════
+// MATCH SCORE (client-side)
+// ═══════════════════════════════
+function computeMatchScore(resume, jd) {
+  const normalize = s => s.toLowerCase().replace(/[^a-z0-9\s]/g, '');
+  const resumeN = normalize(resume);
+  const jdN = normalize(jd);
+
+  // Extract meaningful keywords from JD (words > 4 chars, not stop words)
+  const stopWords = new Set(['with','that','this','have','will','from','they','been','your','when','more','also','into','than','such','about','other','these','their','which','would','should','could','required','preferred','experience','ability','skills','work','team','role','company','position']);
+  const jdWords = [...new Set(jdN.split(/\s+/).filter(w => w.length > 4 && !stopWords.has(w)))];
+
+  // Score top 20 words
+  const keywords = jdWords.slice(0, 25);
+  const matched = keywords.filter(kw => resumeN.includes(kw));
+  const missing = keywords.filter(kw => !resumeN.includes(kw)).slice(0, 8);
+
+  const score = Math.round((matched.length / keywords.length) * 100);
+
+  return { score, matched: matched.slice(0, 8), missing };
+}
+
+function showMatchScore({ score, matched, missing }) {
+  document.getElementById('scoreCircle').textContent = score + '%';
+  document.getElementById('scoreBar').style.width = score + '%';
+
+  const row = document.getElementById('keywordsRow');
+  row.innerHTML = '';
+
+  matched.forEach(kw => {
+    const span = document.createElement('span');
+    span.className = 'kw matched';
+    span.textContent = '✓ ' + kw;
+    row.appendChild(span);
+  });
+
+  missing.forEach(kw => {
+    const span = document.createElement('span');
+    span.className = 'kw missing';
+    span.textContent = '✗ ' + kw;
+    row.appendChild(span);
+  });
+
+  document.getElementById('matchScoreSection').style.display = 'block';
+}
+
+// ═══════════════════════════════
+// EXAMPLE DATA
+// ═══════════════════════════════
+function loadExample() {
+  document.getElementById('resumeInput').value = `PRIYA SHARMA
+priya.sharma@email.com | +91-98765-43210 | LinkedIn: /in/priyasharma | Bengaluru, India
+
+SUMMARY
+Product Manager with 5 years of experience building B2B SaaS products. Led 0→1 launches and scaled features to 100K+ users.
+
+EXPERIENCE
+
+Senior Product Manager — Razorpay, Bengaluru (2021–Present)
+• Owned the Payments Dashboard product, used by 80,000+ merchants
+• Led a cross-functional team of 12 (3 engineers, 2 designers, data analyst) to ship a new reconciliation feature, reducing merchant support tickets by 34%
+• Defined and tracked OKRs; hit 3 of 4 quarterly targets in 2023
+• Worked with sales to create a self-serve onboarding flow, improving activation rate from 38% to 61%
+
+Product Manager — Freshworks, Chennai (2019–2021)
+• Managed CRM integrations roadmap for Freshsales
+• Shipped 6 third-party integrations (Salesforce, HubSpot, Zapier) increasing product stickiness by 22%
+• Ran weekly user interviews and translated insights into PRDs
+
+Associate PM — Ola, Bengaluru (2018–2019)
+• Supported driver-side app improvements; contributed to a 15% reduction in in-trip cancellations
+
+EDUCATION
+MBA (Marketing + Strategy) — IIM Kozhikode, 2018
+B.Tech Computer Science — NIT Trichy, 2016
+
+SKILLS
+Product: Roadmapping, PRD writing, A/B testing, user research, OKRs, go-to-market
+Tools: Jira, Figma, Mixpanel, Amplitude, SQL (intermediate), Notion
+Domains: Fintech, CRM, SaaS, B2B`;
+
+  document.getElementById('jdInput').value = `Senior Product Manager — Growth, Zepto (Bengaluru)
+
+About Zepto:
+Zepto is India's fastest-growing quick commerce startup, delivering groceries in 10 minutes. We're scaling from 10M to 100M users and looking for exceptional PMs who can own growth at scale.
+
+Role Overview:
+You'll own the entire customer acquisition and retention funnel. This is a high-impact role requiring both strategic thinking and hands-on execution.
+
+Responsibilities:
+• Own growth metrics: DAU, MAU, order frequency, and LTV
+• Build and optimize the onboarding funnel end to end
+• Lead a squad of 6–8 (engineers, designers, analysts) with full ownership
+• Define and execute A/B test roadmaps with at least 3–4 concurrent experiments
+• Partner with marketing and data science to build personalization models
+• Present product strategy to C-suite monthly
+
+Requirements:
+• 4–7 years product management experience
+• Strong analytical skills; must be comfortable with SQL and product analytics tools (Amplitude/Mixpanel)
+• Experience working in high-growth consumer internet or fintech startups
+• Proven track record of improving activation or retention metrics
+• Excellent stakeholder management and communication
+• MBA from a top-tier institution preferred`;
+}
+
+// ═══════════════════════════════
+// PITCH GENERATOR
+// ═══════════════════════════════
+let pitchVariants = [];
+let activePitchIndex = 0;
+
+async function generatePitch() {
+  const resume = document.getElementById('pitchResumeInput').value.trim();
+  const jd = document.getElementById('pitchJDInput').value.trim();
+  const context = document.getElementById('pitchContext').value;
+  const tone = document.getElementById('pitchTone').value;
+  const extra = document.getElementById('pitchExtra').value.trim();
+
+  if (!resume || !jd) {
+    alert('Please fill in both your background and the role details.');
+    return;
+  }
+
+  const btn = document.getElementById('pitchBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Crafting your pitch...';
+  startLoading();
+
+  document.getElementById('pitchOutputSection').style.display = 'none';
+  document.getElementById('pitchPlaceholder').style.display = 'block';
+  document.getElementById('pitchPlaceholder').innerHTML = `
+    <div class="output-placeholder">
+      <div class="big-icon" style="animation: spin 1s linear infinite">◈</div>
+      <p>Writing three versions of your pitch...<br><span style="font-size:0.7rem;color:var(--muted);">This takes about 15 seconds.</span></p>
+    </div>`;
+
+  try {
+    const [v1, v2, v3] = await Promise.all([
+      callClaude(buildPitchPrompt(resume, jd, context, tone, extra, 'A')),
+      callClaude(buildPitchPrompt(resume, jd, context, tone, extra, 'B')),
+      callClaude(buildPitchPrompt(resume, jd, context, tone, extra, 'C')),
+    ]);
+
+    // Also get the breakdown
+    const breakdown = await callClaude(buildBreakdownPrompt(resume, jd, v1));
+
+    pitchVariants = [
+      { label: 'Version A — Story-led', text: v1 },
+      { label: 'Version B — Direct & punchy', text: v2 },
+      { label: 'Version C — Understated', text: v3 }
+    ];
+    activePitchIndex = 0;
+
+    renderPitchVariants();
+    document.getElementById('activePitchText').textContent = pitchVariants[0].text;
+    document.getElementById('pitchCardLabel').textContent = pitchVariants[0].label;
+    renderBreakdown(breakdown);
+
+    document.getElementById('pitchPlaceholder').style.display = 'none';
+    document.getElementById('pitchOutputSection').style.display = 'block';
+    document.getElementById('pitchOutputSection').classList.add('fade-in');
+
+  } catch (err) {
+    document.getElementById('pitchPlaceholder').innerHTML = `
+      <div class="output-placeholder">
+        <div class="big-icon">✗</div>
+        <p><strong>Generation failed.</strong><br>${err.message}</p>
+      </div>`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Generate My Pitch';
+    stopLoading();
+  }
+}
+
+function renderPitchVariants() {
+  const row = document.getElementById('variantRow');
+  row.innerHTML = pitchVariants.map((v, i) => `
+    <button class="variant-btn ${i === activePitchIndex ? 'active' : ''}" onclick="selectVariant(${i})">${v.label}</button>
+  `).join('');
+}
+
+function selectVariant(i) {
+  activePitchIndex = i;
+  document.getElementById('activePitchText').textContent = pitchVariants[i].text;
+  document.getElementById('pitchCardLabel').textContent = pitchVariants[i].label;
+  renderPitchVariants();
+}
+
+function copyPitchActive() {
+  const text = pitchVariants[activePitchIndex]?.text || '';
+  navigator.clipboard.writeText(text).then(() => {
+    event.target.textContent = 'Copied!';
+    setTimeout(() => event.target.textContent = 'Copy', 1500);
+  });
+}
+
+function renderBreakdown(text) {
+  // Parse numbered points from the breakdown
+  const lines = text.split('\n').filter(l => l.trim());
+  const body = document.getElementById('breakdownBody');
+  body.innerHTML = '';
+
+  let counter = 1;
+  lines.forEach(line => {
+    const clean = line.replace(/^\d+[\.\)]\s*/, '').replace(/^\*+\s*/, '').trim();
+    if (!clean) return;
+    const div = document.createElement('div');
+    div.className = 'breakdown-point';
+    div.innerHTML = `<div class="bp-num">${counter}</div><div>${clean}</div>`;
+    body.appendChild(div);
+    counter++;
+  });
+}
+
+function buildPitchPrompt(resume, jd, context, tone, extra, variant) {
+  const contextMap = {
+    interview: 'a 2–3 minute verbal answer to "Why should we hire you?" in a job interview',
+    linkedin: 'a short LinkedIn InMail or connection message (120–150 words)',
+    email: 'a cold email to a hiring manager (150–180 words)',
+    referral: 'a message asking someone for a referral (120–140 words)',
+    intro: 'a short professional self-introduction to a new team after joining (100–120 words)'
+  };
+
+  const toneMap = {
+    confident: 'confident and assured, but never arrogant. Speaks from a place of quiet strength.',
+    warm: 'warm and conversational. Feels like a real person talking, not a LinkedIn robot.',
+    sharp: 'sharp and direct. No fluff. Every sentence carries weight.',
+    storytelling: 'narrative and story-driven. Leads with a specific moment or detail.'
+  };
+
+  const variantInstructions = {
+    A: 'Lead with a specific, concrete story or moment from the experience. Let the numbers come second.',
+    B: 'Lead with the most impressive quantified achievement, then explain the "why me" directly. Punchy. No wind-up.',
+    C: 'Understated confidence. Don\'t sell hard. Let the facts speak. A bit self-aware and human, like you know how these things sound and are choosing not to play that game.'
+  };
+
+  return `You are helping someone write their "Why should we hire you?" pitch.
+
+FORMAT: Write for ${contextMap[context]}.
+TONE: ${toneMap[tone]}
+VARIANT STYLE: ${variantInstructions[variant]}
+${extra ? `SPECIFIC INSTRUCTIONS: ${extra}` : ''}
+
+HARD RULES:
+- Never open with "I am a passionate..." or "I am excited to..." or "I bring a unique blend..."
+- No buzzwords: results-driven, self-starter, team player, proactive, synergy, leverage, utilize
+- No fake humility ("I'm still learning but...")
+- Every claim must be anchored in something specific from their background
+- It must sound like a real human wrote it — with personality, specificity, and a tiny bit of imperfection if needed
+- The reader should feel like they're hearing a real person, not a generated response
+
+THEIR BACKGROUND:
+${resume}
+
+THE ROLE / COMPANY:
+${jd}
+
+Output only the pitch text. No label, no preamble, no explanation.`;
+}
+
+function buildBreakdownPrompt(resume, jd, pitch) {
+  return `Analyze why this pitch works well for this candidate and this role. Be specific — not generic praise.
+
+Give exactly 4 points. Each point should name a specific technique or element that makes this pitch effective.
+Format: plain numbered list, each point 1 sentence. No headers, no bullet points.
+
+THE PITCH:
+${pitch}
+
+THEIR BACKGROUND:
+${resume}
+
+THE ROLE:
+${jd}`;
+}
+
+function loadPitchExample() {
+  document.getElementById('pitchResumeInput').value = `5 years in product management, mostly fintech. At Razorpay I owned the payments dashboard used by 80k merchants — my proudest ship was a reconciliation feature that cut support tickets by 34%, which sounds boring until you realize that's 34% fewer angry merchants calling at 2am.
+
+Before that, Freshworks CRM integrations. Built the Salesforce/HubSpot/Zapier connections from scratch. And before that, a brief stint at Ola working on the driver app.
+
+IIM-K MBA, NIT Trichy undergrad. I'm comfortable in SQL, love Amplitude, and I genuinely enjoy sitting with users — not as a checkbox but because it's where the interesting problems are.`;
+
+  document.getElementById('pitchJDInput').value = `Senior PM - Growth at Zepto, the 10-minute grocery delivery startup. They want someone to own the full growth funnel (acquisition → activation → retention), lead a squad of 6-8, run A/B experiments constantly, and present to the C-suite. They care a lot about analytical chops — Amplitude, SQL — and want someone who's done this at scale in consumer internet or fintech.`;
+
+  document.getElementById('pitchContext').value = 'interview';
+  document.getElementById('pitchTone').value = 'warm';
+  document.getElementById('pitchExtra').value = 'Mention the onboarding work — improved activation from 38% to 61%';
+}
+
+// ─── Sync inputs to pitch tab after tailor generation ───
+// (pitch inputs auto-populated via tailor generate — handled inline above)
+
+// ═══════════════════════════════
+// JOB TRACKER
+// ═══════════════════════════════
+let jobs = JSON.parse(localStorage.getItem('career_os_jobs') || '[]');
+let editingId = null;
+
+function saveJobs() {
+  localStorage.setItem('career_os_jobs', JSON.stringify(jobs));
+}
+
+function toggleAddForm() {
+  const form = document.getElementById('addJobForm');
+  form.classList.toggle('open');
+  if (form.classList.contains('open')) {
+    document.getElementById('f-date').value = new Date().toISOString().split('T')[0];
+  }
+}
+
+function addJob() {
+  const company = document.getElementById('f-company').value.trim();
+  const role = document.getElementById('f-role').value.trim();
+  if (!company || !role) { alert('Company and Role are required.'); return; }
+
+  const job = {
+    id: Date.now(),
+    company,
+    role,
+    location: document.getElementById('f-location').value.trim(),
+    date: document.getElementById('f-date').value,
+    status: document.getElementById('f-status').value,
+    salary: document.getElementById('f-salary').value.trim(),
+    url: document.getElementById('f-url').value.trim(),
+    notes: document.getElementById('f-notes').value.trim()
+  };
+
+  jobs.unshift(job);
+  saveJobs();
+  renderTable();
+  updateStats();
+
+  // Clear form
+  ['f-company','f-role','f-location','f-salary','f-url','f-notes'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('f-status').value = 'applied';
+  toggleAddForm();
+}
+
+function deleteJob(id) {
+  if (!confirm('Delete this application?')) return;
+  jobs = jobs.filter(j => j.id !== id);
+  saveJobs();
+  renderTable();
+  updateStats();
+}
+
+function editJob(id) {
+  const job = jobs.find(j => j.id === id);
+  if (!job) return;
+  editingId = id;
+
+  document.getElementById('e-company').value = job.company;
+  document.getElementById('e-role').value = job.role;
+  document.getElementById('e-location').value = job.location || '';
+  document.getElementById('e-date').value = job.date || '';
+  document.getElementById('e-status').value = job.status;
+  document.getElementById('e-salary').value = job.salary || '';
+  document.getElementById('e-url').value = job.url || '';
+  document.getElementById('e-notes').value = job.notes || '';
+
+  document.getElementById('editModal').classList.add('open');
+}
+
+function saveEdit() {
+  const job = jobs.find(j => j.id === editingId);
+  if (!job) return;
+
+  job.company = document.getElementById('e-company').value.trim();
+  job.role = document.getElementById('e-role').value.trim();
+  job.location = document.getElementById('e-location').value.trim();
+  job.date = document.getElementById('e-date').value;
+  job.status = document.getElementById('e-status').value;
+  job.salary = document.getElementById('e-salary').value.trim();
+  job.url = document.getElementById('e-url').value.trim();
+  job.notes = document.getElementById('e-notes').value.trim();
+
+  saveJobs();
+  renderTable();
+  updateStats();
+  closeModal();
+}
+
+function closeModal() {
+  document.getElementById('editModal').classList.remove('open');
+  editingId = null;
+}
+
+function updateStatus(id, val) {
+  const job = jobs.find(j => j.id === id);
+  if (job) { job.status = val; saveJobs(); updateStats(); renderTable(); }
+}
+
+function statusBadge(s) {
+  const labels = { applied:'Applied', screening:'Screening', interview:'Interview', offer:'Offer', rejected:'Rejected', ghosted:'Ghosted' };
+  return `<span class="status-badge badge-${s}">${labels[s]||s}</span>`;
+}
+
+function renderTable() {
+  const body = document.getElementById('jobTableBody');
+  if (jobs.length === 0) {
+    body.innerHTML = `<tr id="emptyRow"><td colspan="7"><div class="empty-state"><div class="big">◻</div><p>No applications yet.</p></div></td></tr>`;
+    return;
+  }
+
+  body.innerHTML = jobs.map(job => `
+    <tr>
+      <td><strong>${esc(job.company)}</strong>${job.url ? `<br><a href="${esc(job.url)}" target="_blank" style="font-size:0.68rem;color:var(--muted);text-decoration:none;">↗ link</a>` : ''}</td>
+      <td>${esc(job.role)}</td>
+      <td>${esc(job.location || '—')}</td>
+      <td>${job.date ? formatDate(job.date) : '—'}</td>
+      <td>
+        <select class="status-select" onchange="updateStatus(${job.id}, this.value)">
+          ${['applied','screening','interview','offer','rejected','ghosted'].map(s =>
+            `<option value="${s}" ${job.status===s?'selected':''}>${s.charAt(0).toUpperCase()+s.slice(1)}</option>`
+          ).join('')}
+        </select>
+      </td>
+      <td>${esc(job.salary || '—')}</td>
+      <td>
+        <div class="action-btns">
+          <button class="icon-btn" onclick="editJob(${job.id})">Edit</button>
+          <button class="icon-btn del" onclick="deleteJob(${job.id})">Del</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function updateStats() {
+  document.getElementById('stat-total').textContent = jobs.length;
+  document.getElementById('stat-interview').textContent = jobs.filter(j => j.status === 'interview' || j.status === 'screening').length;
+  document.getElementById('stat-offer').textContent = jobs.filter(j => j.status === 'offer').length;
+  document.getElementById('stat-rejected').textContent = jobs.filter(j => j.status === 'rejected').length;
+}
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function formatDate(d) {
+  const dt = new Date(d + 'T00:00:00');
+  return dt.toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'2-digit' });
+}
+
+// ═══════════════════════════════
+// PWA + INSTALL LOGIC
+// ═══════════════════════════════
+let deferredPrompt = null;
+
+// Catch the browser's beforeinstallprompt event
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+
+  // Show the floating install banner after 8 seconds (not immediately — let them try the app first)
+  const dismissed = sessionStorage.getItem('installBannerDismissed');
+  if (!dismissed) {
+    setTimeout(() => {
+      document.getElementById('installBanner').classList.add('visible');
+    }, 8000);
+  }
+
+  // Update guide button state
+  const statusEl = document.getElementById('installStatus');
+  const btnEl = document.getElementById('guideInstallBtn');
+  if (statusEl) statusEl.textContent = '✓ Your browser supports one-click install.';
+  if (btnEl) btnEl.disabled = false;
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredPrompt = null;
+  document.getElementById('installBanner').classList.remove('visible');
+  const statusEl = document.getElementById('installStatus');
+  if (statusEl) statusEl.textContent = '✓ Installed! You can close this guide.';
+  closeGuide();
+});
+
+async function triggerInstall() {
+  if (!deferredPrompt) {
+    document.getElementById('installStatus').textContent = 'Install prompt not available. See the manual steps below.';
+    return;
+  }
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  if (outcome === 'accepted') {
+    document.getElementById('installStatus').textContent = '🎉 Installed successfully!';
+  } else {
+    document.getElementById('installStatus').textContent = 'Install cancelled. You can try again anytime.';
+  }
+  deferredPrompt = null;
+}
+
+document.getElementById('installNowBtn').addEventListener('click', async () => {
+  document.getElementById('installBanner').classList.remove('visible');
+  if (deferredPrompt) {
+    await triggerInstall();
+  } else {
+    openGuide();
+  }
+});
+
+function dismissBanner() {
+  document.getElementById('installBanner').classList.remove('visible');
+  sessionStorage.setItem('installBannerDismissed', '1');
+}
+
+function openGuide() {
+  document.getElementById('shortcutGuide').classList.add('open');
+  // Update install button state
+  const statusEl = document.getElementById('installStatus');
+  const btnEl = document.getElementById('guideInstallBtn');
+  if (deferredPrompt) {
+    if (statusEl) statusEl.textContent = '✓ Your browser supports one-click install. Click the button above.';
+    if (btnEl) btnEl.disabled = false;
+  } else if (window.matchMedia('(display-mode: standalone)').matches) {
+    if (statusEl) statusEl.textContent = '✓ Already installed! Career OS is running as an app.';
+    if (btnEl) { btnEl.disabled = true; btnEl.textContent = '✓ Already Installed'; }
+  } else {
+    if (statusEl) statusEl.textContent = 'One-click install not available in this browser. Use the manual steps below.';
+    if (btnEl) btnEl.disabled = true;
+  }
+}
+
+function closeGuide() {
+  document.getElementById('shortcutGuide').classList.remove('open');
+}
+
+function switchOS(id) {
+  document.querySelectorAll('.os-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.os-content').forEach(c => c.classList.remove('active'));
+  document.querySelector(`.os-tab[onclick="switchOS('${id}')"]`).classList.add('active');
+  document.getElementById('os-' + id).classList.add('active');
+}
+
+// Close guide on overlay click
+document.getElementById('shortcutGuide').addEventListener('click', function(e) {
+  if (e.target === this) closeGuide();
+});
+
+// ─── Register inline Service Worker (enables PWA install) ───
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    const CACHE = 'career-os-v1';
+    self.addEventListener('install', e => {
+      self.skipWaiting();
+    });
+    self.addEventListener('activate', e => {
+      e.waitUntil(clients.claim());
+    });
+    self.addEventListener('fetch', e => {
+      // Only cache same-origin requests; let API calls through
+      if (e.request.url.includes('anthropic.com') || e.request.url.includes('fonts.googleapis.com')) {
+        return;
+      }
+      e.respondWith(
+        caches.open(CACHE).then(cache =>
+          cache.match(e.request).then(cached => cached || fetch(e.request).then(resp => {
+            cache.put(e.request, resp.clone());
+            return resp;
+          }))
+        ).catch(() => caches.match(e.request))
+      );
+    });
+  `;
+  const swBlob = new Blob([swCode], { type: 'application/javascript' });
+  const swURL = URL.createObjectURL(swBlob);
+  navigator.serviceWorker.register(swURL).catch(() => {
+    // SW registration can fail for local files — that's fine, app still works
+  });
+}
+
+// ─── Inline Web App Manifest ───
+(function() {
+  const manifest = {
+    name: "Career OS — Resume Tailoring Suite",
+    short_name: "Career OS",
+    description: "Daily job hunting suite — tailor your resume, write pitches, track applications.",
+    start_url: "./",
+    display: "standalone",
+    orientation: "any",
+    theme_color: "#0f0e0d",
+    background_color: "#f5f0e8",
+    categories: ["productivity", "business"],
+    shortcuts: [
+      { name: "Tailor Resume", short_name: "Tailor", description: "Paste resume + JD and generate tailored docs", url: "./#tailor" },
+      { name: "Job Tracker", short_name: "Tracker", description: "Track your job applications", url: "./#tracker" },
+      { name: "Pitch Generator", short_name: "Pitch", description: "Generate your Why Hire Me pitch", url: "./#pitch" }
+    ],
+    icons: [
+      {
+        src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='28' fill='%230f0e0d'/><circle cx='52' cy='96' r='18' fill='%23c84b2f'/><text x='76' y='114' font-family='monospace' font-size='58' font-weight='bold' fill='%23f5f0e8'>OS</text></svg>",
+        sizes: "192x192",
+        type: "image/svg+xml",
+        purpose: "any maskable"
+      }
+    ]
+  };
+  const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = url;
+  document.head.appendChild(link);
+})();
+
+// ═══════════════════════════════
+// KEYBOARD SHORTCUTS
+// ═══════════════════════════════
+document.addEventListener('keydown', (e) => {
+  // Alt+G — Generate All (from tailor tab)
+  if (e.altKey && e.key === 'g') {
+    e.preventDefault();
+    const activeSection = document.querySelector('.section.visible');
+    if (activeSection && activeSection.id === 'tailor') {
+      generateAll();
+    }
+  }
+
+  // Alt+A — Open Add Job form (from tracker)
+  if (e.altKey && e.key === 'a') {
+    e.preventDefault();
+    const trackerBtn = document.querySelector('nav button[onclick*="tracker"]');
+    const activeSection = document.querySelector('.section.visible');
+    if (activeSection && activeSection.id === 'tracker') {
+      const form = document.getElementById('addJobForm');
+      if (!form.classList.contains('open')) toggleAddForm();
+    }
+  }
+
+  // Alt+P — Go to Pitch tab
+  if (e.altKey && e.key === 'p') {
+    e.preventDefault();
+    const btn = document.querySelector('nav button[onclick*="pitch"]');
+    if (btn) showSection('pitch', btn);
+  }
+
+  // Escape — close any open modal/guide
+  if (e.key === 'Escape') {
+    closeGuide();
+    closeModal();
+  }
+});
+
+// Close modal on overlay click
+document.getElementById('editModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// Init
+renderTable();
+updateStats();
+</script>
+
+</body>
+</html>
+
